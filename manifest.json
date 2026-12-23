@@ -3,7 +3,7 @@
   "default_locale": "en",
   "name": "__MSG_ad__",
   "short_name": "__MSG_kisa__",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "__MSG_aciklama__",
   "minimum_chrome_version": "125",
   "permissions": [

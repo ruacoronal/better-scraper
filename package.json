@@ -1,6 +1,6 @@
 {
   "name": "better-scraper",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "private": true,
   "description": "Chrome extension that turns products, blog posts, lists and contact details into Excel, Shopify, WooCommerce and WordPress files.",
   "license": "MIT",

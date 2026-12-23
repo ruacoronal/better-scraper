@@ -31,10 +31,16 @@ Web sitelerini kullanabileceğin dosyalara dönüştüren Chrome eklentisi. Ür�
 
 ## Kurulum
 
-1. Bu depoyu indir (**Code → Download ZIP**) ve klasöre çıkar.
+**Windows:** [Kurulum dosyasını indir](https://github.com/ruacoronal/better-scraper/releases/latest/download/better-scraper-install.cmd) ve çalıştır. Son sürümü kullanıcı klasörüne indirir, Chrome'u açar, yapıştıracaklarını kopyalar ve nereye basacağını söyler. Güncellemek için yeniden çalıştır. Dosya imzalı olmadığı için Windows uyarabilir; [içi kısa ve okunur](install.cmd).
+
+**Mac, Linux ya da elle:**
+
+1. [Zip dosyasını indir](https://github.com/ruacoronal/better-scraper/releases/latest/download/better-scraper.zip) ve silmeyeceğin bir klasöre çıkar.
 2. `chrome://extensions` sayfasını aç, **Geliştirici modu**'nu aç.
 3. **Paketlenmemiş öğe yükle**'ye bas ve içinde `manifest.json` olan klasörü seç.
-4. Araç çubuğundaki Better Scraper simgesine basınca panel açılır.
+4. Araç çubuğundaki Better Scraper simgesine bas.
+
+Chrome tek tıkla kuruluma yalnız Chrome Web Mağazası'ndan izin verir. Better Scraper henüz orada değil.
 
 Chrome 125 ya da üstü gerekir. Dil tarayıcını izler, panelin üstündeki **TR / EN** ile değişir.
 

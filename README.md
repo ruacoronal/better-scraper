@@ -31,10 +31,16 @@ A Chrome extension that turns websites into files you can use. It collects produ
 
 ## Install
 
-1. Download this repository (**Code → Download ZIP**) and unzip it.
+**Windows:** [download the installer](https://github.com/ruacoronal/better-scraper/releases/latest/download/better-scraper-install.cmd) and run it. It downloads the latest version to a folder in your user directory, opens Chrome, copies what you need to paste and tells you where to click. Run it again to update. The file is not signed, so Windows may warn you about it; it is [short and readable](install.cmd).
+
+**Mac, Linux or by hand:**
+
+1. [Download the zip](https://github.com/ruacoronal/better-scraper/releases/latest/download/better-scraper.zip) and unzip it to a folder you will keep.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and choose the folder that contains `manifest.json`.
-4. Click the Better Scraper icon in the toolbar to open the panel.
+4. Click the Better Scraper icon in the toolbar.
+
+Chrome only allows one-click installs from the Chrome Web Store, and Better Scraper is not listed there yet.
 
 Chrome 125 or later is required. The language follows your browser and can be changed with **TR / EN** at the top of the panel.
 

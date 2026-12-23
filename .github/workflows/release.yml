@@ -1,0 +1,28 @@
+# Pushing a tag such as v1.2.3 tests the code and publishes the zip and the installer.
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: test "v$(node -p "require('./manifest.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm test
+      - run: npm run zip
+      - run: |
+          cp dist/better-scraper-*.zip better-scraper.zip
+          cp install.cmd better-scraper-install.cmd
+          gh release create "$GITHUB_REF_NAME" better-scraper.zip better-scraper-install.cmd --title "$GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
