@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Better Scraper</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<header class="ust"><h1 id="logo" aria-label="Better Scraper"></h1><span class="site" id="site"></span><span class="diller" id="diller"></span></header>
+<nav class="sekmeler" role="tablist" id="sekmeler">
+  <button role="tab" data-sekme="urunler" data-c>Ürünler</button>
+  <button role="tab" data-sekme="blog">Blog</button>
+  <button role="tab" data-sekme="liste" data-c>Liste</button>
+  <button role="tab" data-sekme="toplu" data-c>Toplu</button>
+  <button role="tab" data-sekme="sayfa" data-c>Bu sayfa</button>
+</nav>
+<div class="cubuk" id="cubuk" hidden><i></i></div>
+<div class="durum" id="durum" role="status" hidden><span></span><button class="bag" id="durdur" data-c>Durdur</button></div>
+
+<main>
+  <section id="b-urunler">
+    <div class="alt-sekme" role="tablist" id="kapsam">
+      <button role="tab" data-kapsam="site" data-c>Tüm site</button>
+      <button role="tab" data-kapsam="sayfa" data-c>Bu sayfadaki ürünler</button>
+    </div>
+    <p class="soluk" id="kapsam-metni"></p>
+    <label class="ay" id="sayfa-kapsami" hidden><span data-c>Sayfalar</span>
+      <select id="urun-sayfa"><option value="tek" data-c>Yalnız bu sayfa</option><option value="hepsi" data-c>Sonraki sayfalar da</option></select></label>
+    <button class="ana" id="urun-basla"></button>
+  </section>
+
+  <section id="b-blog" hidden>
+    <div class="alt-sekme" role="tablist" id="blog-kapsam">
+      <button role="tab" data-blog="site" data-c>Bütün yazılar</button>
+      <button role="tab" data-blog="sayfa" data-c>Açık yazı</button>
+    </div>
+    <p class="soluk" id="blog-metni"></p>
+    <button class="ana" id="blog-basla"></button>
+  </section>
+
+  <section id="b-liste" hidden>
+    <p class="soluk" data-c>Sayfada tekrar eden kutuları ya da tablo satırlarını satır satır alır.</p>
+    <div class="dugmeler">
+      <button class="ana" id="liste-bul" data-c>Listeyi bul</button>
+      <button class="d" id="liste-sec" data-ikon="isaret"><span data-c>Sayfada seç</span></button>
+    </div>
+    <div id="liste-ayar" hidden>
+      <div class="secili"><span id="liste-adet"></span>
+        <button class="bag" id="liste-dar" data-c>Daralt</button><button class="bag" id="liste-genis" data-c>Genişlet</button><button class="bag" id="liste-baska" data-c>Başka öner</button></div>
+      <label class="ay"><span data-c>Sayfalar</span>
+        <select id="liste-sayfa"><option value="tek" data-c>Yalnız bu sayfa</option><option value="sonraki" data-c>Sonraki sayfalar</option><option value="kaydir" data-c>Aşağı kaydırdıkça</option></select></label>
+      <label class="ay" id="liste-kac-satir" hidden><span data-c>En çok sayfa</span><input type="number" id="liste-kac" min="1" max="1000" value="20"></label>
+      <p class="kucuk soluk" id="dugme-satir" hidden><span id="dugme-metni"></span> <button class="bag" id="dugme-sec" data-c>Düğmeyi göster</button></p>
+      <details><summary data-c>Seçici</summary><input class="kod" id="liste-secici" spellcheck="false" aria-label="CSS seçici" data-c-aria-label></details>
+      <button class="ana" id="liste-al" data-c>Satırları al</button>
+    </div>
+  </section>
+
+  <section id="b-toplu" hidden>
+    <p class="soluk" data-c>Adresleri sırayla gezer, her birinden seçtiğin bilgiyi alır.</p>
+    <textarea id="toplu-adres" class="kod" rows="6" wrap="off" spellcheck="false" placeholder="https://ornek.com/sayfa" data-c-placeholder aria-label="Adresler" data-c-aria-label></textarea>
+    <p class="kucuk"><span id="toplu-adet" class="soluk"></span> <button class="bag" id="toplu-topla" data-c>Bu sayfadaki bağlantıları ekle</button></p>
+    <label class="ay"><span data-c>Alınacak bilgi</span>
+      <select id="toplu-ne"><option value="iletisim" data-c>İletişim</option><option value="urun" data-c>Ürün</option><option value="yazi" data-c>Blog yazısı</option><option value="bilgi" data-c>Başlık ve açıklama</option><option value="metin" data-c>Ana metin</option><option value="liste" data-c>Liste</option><option value="ozel" data-c>Kendi seçicilerim</option></select></label>
+    <div id="toplu-ozel" hidden><textarea id="toplu-secici" class="kod" rows="4" wrap="off" spellcheck="false" placeholder="başlık = h1&#10;resim = .kapak img @src" data-c-placeholder aria-label="Seçiciler" data-c-aria-label></textarea></div>
+    <button class="ana" id="toplu-basla" data-c>Adresleri gez</button>
+  </section>
+
+  <section id="b-sayfa" hidden>
+    <div class="alt-sekme" role="tablist" id="sayfa-alt">
+      <button role="tab" data-alt="gorsel" data-c>Görseller</button><button role="tab" data-alt="iletisim" data-c>İletişim</button><button role="tab" data-alt="metin" data-c>Metin</button>
+    </div>
+    <div id="sayfa-icerik"></div>
+  </section>
+
+  <details class="ayarlar" data-yalniz="urunler blog toplu">
+    <summary data-c>Ayarlar</summary>
+    <label class="ay" data-yalniz="urunler"><span data-c>En çok ürün</span><input type="number" min="1" max="20000" data-ayar="sinir"></label>
+    <label class="ay" data-yalniz="blog"><span data-c>En çok yazı</span><input type="number" min="1" max="20000" data-ayar="blogSinir"></label>
+    <label class="ay"><span data-c>Aynı anda okunan sayfa</span><input type="number" min="1" max="8" data-ayar="esZamanli"></label>
+    <label class="ay"><span data-c>İstekler arası bekleme (ms)</span><input type="number" min="0" max="10000" step="50" data-ayar="aralik"></label>
+    <label class="ay" data-yalniz="urunler"><span data-c>Shopify barkodlarını da al</span><input type="checkbox" data-ayar="barkod"></label>
+    <label class="ay"><span data-c>Gerekirse arka planda sekme aç</span><input type="checkbox" data-ayar="sekmeAc"></label>
+    <label class="ay" data-yalniz="urunler blog"><span data-c>Bitince Excel indir</span><input type="checkbox" data-ayar="otoExcel"></label>
+    <label class="ay" data-yalniz="urunler"><span data-c>Eksikleri yerel yapay zekâ ile tamamla</span><input type="checkbox" data-ayar="yapay"></label>
+    <p class="soluk kucuk" id="yapay-durum" data-yalniz="urunler"></p>
+    <label class="ay"><span data-c>Koyu görünüm</span><input type="checkbox" data-ayar="koyu"></label>
+  </details>
+
+  <section id="sonuc" hidden></section>
+</main>
+<div class="tost" id="tost" role="status" hidden></div>
+<script src="../motor/dil.js"></script>
+<script src="../motor/cikar.js"></script>
+<script src="ikonlar.js"></script>
+<script type="module" src="panel.js"></script>
+</body>
+</html>
